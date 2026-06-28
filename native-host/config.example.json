@@ -1,0 +1,13 @@
+{
+  "handoffDir": ".codex-handoffs",
+  "openCodex": true,
+  "maxMessages": 300,
+  "maxMessageChars": 200000,
+  "allowedRepos": [
+    {
+      "id": "chatgpt-codex-bridge",
+      "label": "chatgpt-codex-bridge",
+      "path": "/Users/leecode/ai-workspace/chatgpt-codex-bridge"
+    }
+  ]
+}

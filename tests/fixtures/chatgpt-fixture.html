@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChatGPT Fixture</title>
+    <link rel="stylesheet" href="../../extension/content.css">
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #f8fafc;
+        color: #111827;
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      article {
+        margin: 16px 0;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 18px;
+      }
+
+      pre {
+        border-radius: 6px;
+        background: #111827;
+        color: #f9fafb;
+        padding: 12px;
+        overflow: auto;
+      }
+    </style>
+    <script>
+      window.__bridgeMessages = [];
+      window.chrome = {
+        runtime: {
+          lastError: null,
+          sendMessage(message, callback) {
+            window.__bridgeMessages.push(message);
+            if (message.type === "bridge.listRepos") {
+              callback({
+                ok: true,
+                repos: [
+                  {
+                    id: "fixture-repo",
+                    label: "Fixture Repo",
+                    path: "/Users/leecode/ai-workspace/chatgpt-codex-bridge"
+                  }
+                ]
+              });
+              return;
+            }
+            if (message.type === "bridge.createHandoff") {
+              window.__lastCreateHandoff = message;
+              document.getElementById("bridge-payload").textContent = JSON.stringify(
+                {
+                  repoId: message.repoId,
+                  objective: message.objective,
+                  messageCount: message.messages.length,
+                  roles: message.messages.map((item) => item.role),
+                  texts: message.messages.map((item) => item.text),
+                  sourceUrl: message.source.url
+                },
+                null,
+                2
+              );
+              callback({
+                ok: true,
+                filePath:
+                  "/Users/leecode/ai-workspace/chatgpt-codex-bridge/.codex-handoffs/chatgpt-fixture.md",
+                relativePath: ".codex-handoffs/chatgpt-fixture.md",
+                codexPrompt:
+                  "Read .codex-handoffs/chatgpt-fixture.md.\nUse it as a ChatGPT handoff file for this repo."
+              });
+              return;
+            }
+            callback({ ok: false, error: "Unexpected test message" });
+          }
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>ChatGPT fixture conversation</h1>
+      <article data-testid="conversation-turn-1">
+        <div data-message-author-role="user">
+          请把我们讨论的方案做成浏览器插件，通过本机 Native Host 写 handoff 文件。
+        </div>
+      </article>
+      <article data-testid="conversation-turn-2">
+        <div data-message-author-role="assistant">
+          可以。推荐路径是 Chrome Extension -> Native Messaging -> .codex-handoffs markdown -> codex://new。
+          <pre><code>const url = "codex://new?path=/repo&prompt=Read handoff";</code></pre>
+        </div>
+      </article>
+      <article data-testid="conversation-turn-3">
+        <div data-message-author-role="user">
+          最终目标：保留完整 transcript，但让 Codex 只执行 User-approved objective。
+        </div>
+      </article>
+      <section aria-label="Test output">
+        <h2>Test output</h2>
+        <pre id="bridge-payload">{}</pre>
+      </section>
+    </main>
+    <script src="../../extension/content.js"></script>
+  </body>
+</html>

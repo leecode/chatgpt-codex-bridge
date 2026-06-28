@@ -1,0 +1,5 @@
+native-host/config.json
+native-host/run-host.sh
+.codex-handoffs/
+*.log
+.DS_Store

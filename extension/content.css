@@ -1,0 +1,200 @@
+.chatgpt-codex-bridge-button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483600;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 8px;
+  background: #111827;
+  color: #ffffff;
+  padding: 9px 12px;
+  font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+}
+
+.chatgpt-codex-bridge-button:hover {
+  background: #1f2937;
+}
+
+.chatgpt-codex-bridge-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483601;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 13, 23, 0.44);
+  padding: 22px;
+}
+
+.chatgpt-codex-bridge-panel {
+  width: min(940px, 100%);
+  max-height: min(820px, 92vh);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.32);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.chatgpt-codex-bridge-header,
+.chatgpt-codex-bridge-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.chatgpt-codex-bridge-footer {
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 0;
+}
+
+.chatgpt-codex-bridge-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.chatgpt-codex-bridge-body {
+  overflow: auto;
+  padding: 16px;
+}
+
+.chatgpt-codex-bridge-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.chatgpt-codex-bridge-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.chatgpt-codex-bridge-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.chatgpt-codex-bridge-input,
+.chatgpt-codex-bridge-select,
+.chatgpt-codex-bridge-textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.chatgpt-codex-bridge-input,
+.chatgpt-codex-bridge-select {
+  height: 34px;
+  padding: 0 10px;
+}
+
+.chatgpt-codex-bridge-textarea {
+  min-height: 148px;
+  resize: vertical;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.chatgpt-codex-bridge-preview {
+  min-height: 360px;
+}
+
+.chatgpt-codex-bridge-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chatgpt-codex-bridge-pill {
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 12px;
+}
+
+.chatgpt-codex-bridge-pill-warning {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.chatgpt-codex-bridge-result {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  background: #f0fdf4;
+  padding: 10px;
+  color: #14532d;
+}
+
+.chatgpt-codex-bridge-result pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  color: #14532d !important;
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+.chatgpt-codex-bridge-status {
+  min-height: 20px;
+  color: #374151;
+  font-size: 13px;
+}
+
+.chatgpt-codex-bridge-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.chatgpt-codex-bridge-action {
+  height: 34px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  padding: 0 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.chatgpt-codex-bridge-action-primary {
+  border-color: #111827;
+  background: #111827;
+  color: #ffffff;
+}
+
+.chatgpt-codex-bridge-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 760px) {
+  .chatgpt-codex-bridge-grid {
+    grid-template-columns: 1fr;
+  }
+}
