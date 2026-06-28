@@ -5,9 +5,9 @@
   "maxMessageChars": 200000,
   "allowedRepos": [
     {
-      "id": "chatgpt-codex-bridge",
-      "label": "chatgpt-codex-bridge",
-      "path": "/Users/leecode/ai-workspace/chatgpt-codex-bridge"
+      "id": "example-repo",
+      "label": "Example Repo",
+      "path": "/absolute/path/to/your/repo"
     }
   ]
 }

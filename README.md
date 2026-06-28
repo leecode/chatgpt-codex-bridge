@@ -2,6 +2,8 @@
 
 Local MVP for one-click handoff from a ChatGPT conversation to Codex App.
 
+This is an experimental local-first prototype. It is designed for explicit handoff, not automatic synchronization.
+
 The intended flow is:
 
 ```text
@@ -28,6 +30,13 @@ Build a safe, auditable handoff tool:
 > ChatGPT is where the plan is discussed. Codex App is where local code execution, diff review, commit, and PR happen. This bridge only writes the agreed context to a local markdown file and opens Codex App.
 
 ## Install For Local Dogfood
+
+Requirements:
+
+- macOS or Linux
+- Node.js 20+
+- Chrome, Brave, or Edge with extension developer mode
+- Codex App installed and registered for `codex://` links
 
 1. Load the extension:
 
