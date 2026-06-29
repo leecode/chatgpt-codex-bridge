@@ -206,7 +206,7 @@
       }
       seen.add(root);
 
-      const text = extractElementText(node).trim();
+      const text = extractMessageText(root, node).trim();
       if (!text) {
         continue;
       }
@@ -218,6 +218,22 @@
     }
 
     return messages;
+  }
+
+  function extractMessageText(root, roleNode) {
+    const roleText = extractElementText(roleNode).trim();
+    if (root === roleNode) {
+      return roleText;
+    }
+
+    const rootText = extractElementText(root).trim();
+    if (!rootText) {
+      return roleText;
+    }
+
+    // Newer ChatGPT turns can render the visible answer in sibling containers
+    // after the author-role node, especially around the reasoning summary UI.
+    return rootText.length > roleText.length ? rootText : roleText;
   }
 
   function extractElementText(element) {
